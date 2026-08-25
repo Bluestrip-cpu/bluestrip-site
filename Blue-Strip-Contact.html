@@ -404,9 +404,9 @@ src="https://www.facebook.com/tr?id=1586002076367843&ev=PageView&noscript=1"
     setErr('f-phone', !phoneOk); if(!phoneOk) ok=false;
     setErr('f-need', need===''); if(need==='') ok=false;
     if(!ok) return;
+    var propertyType = document.getElementById('in-property').value || 'Not specified';
     // Meta Pixel: Lead event on successful Contact form submission
     if (typeof fbq === 'function') {
-      var propertyType = document.getElementById('in-property').value || 'Not specified';
       fbq('track', 'Lead', {
         content_name: 'Contact Page Enquiry',
         content_category: propertyType,
@@ -414,7 +414,14 @@ src="https://www.facebook.com/tr?id=1586002076367843&ev=PageView&noscript=1"
         currency: 'INR'
       });
     }
-    // NOTE: actual sending (email/WhatsApp/lead storage) is wired at build/launch stage.
+    // Deliver the enquiry via WhatsApp (same channel as the homepage enquiry form) —
+    // this is a static site with no backend, so this is the actual send, not a placeholder.
+    var waText = 'Hello Blue Strip Hospitality, I would like to request a quote.\n'
+      + 'Name: ' + name + '\n'
+      + 'Phone: ' + phone + '\n'
+      + 'Property type: ' + propertyType + '\n'
+      + 'Requirement: ' + need;
+    window.open('https://wa.me/919051000070?text=' + encodeURIComponent(waText), '_blank', 'noopener');
     document.getElementById('formView').style.display='none';
     var sv=document.getElementById('successView'); sv.classList.add('show');
     sv.scrollIntoView({behavior:'smooth',block:'center'});
