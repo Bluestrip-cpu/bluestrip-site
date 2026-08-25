@@ -404,6 +404,16 @@ src="https://www.facebook.com/tr?id=1586002076367843&ev=PageView&noscript=1"
     setErr('f-phone', !phoneOk); if(!phoneOk) ok=false;
     setErr('f-need', need===''); if(need==='') ok=false;
     if(!ok) return;
+    // Meta Pixel: Lead event on successful Contact form submission
+    if (typeof fbq === 'function') {
+      var propertyType = document.getElementById('in-property').value || 'Not specified';
+      fbq('track', 'Lead', {
+        content_name: 'Contact Page Enquiry',
+        content_category: propertyType,
+        value: 0,
+        currency: 'INR'
+      });
+    }
     // NOTE: actual sending (email/WhatsApp/lead storage) is wired at build/launch stage.
     document.getElementById('formView').style.display='none';
     var sv=document.getElementById('successView'); sv.classList.add('show');
