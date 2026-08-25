@@ -5,7 +5,7 @@
   "description": "Blue Strip Hospitality — static marketing website (plain HTML/CSS/JS, no build step)",
   "scripts": {
     "dev": "live-server --port=3000 --no-css-inject --ignore=node_modules .",
-    "start": "serve -l ${PORT:-3000} ."
+    "start": "node node_modules/serve/build/main.js -l ${PORT:-3000} ."
   },
   "devDependencies": {
     "live-server": "^1.2.2"
