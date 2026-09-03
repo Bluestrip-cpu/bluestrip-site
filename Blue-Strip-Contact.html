@@ -304,9 +304,10 @@ src="https://www.facebook.com/tr?id=1586002076367843&ev=PageView&noscript=1"
 
         <div class="form-success" id="successView">
           <div class="fs-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <h3>Thank you — we've got it.</h3>
-          <p>Your request has been noted. Our team will get back to you, usually within one business day.</p>
-          <a class="btn btn-gold wa-cta" href="https://wa.me/919051000070?text=Hello%20Blue%20Strip%20Hospitality%2C%20I%27d%20like%20to%20request%20your%20hospitality%20linen%20catalog%20and%20discuss%20requirements%20for%20my%20property.">Chat on WhatsApp now</a>
+          <h3>One tap left to send it.</h3>
+          <p>We've opened WhatsApp for you with your details filled in — if it didn't open, tap the button below and press Send there to complete your request.</p>
+          <a class="btn btn-gold wa-cta" id="waSendLink" href="https://wa.me/919051000070" target="_blank" rel="noopener">Send via WhatsApp</a>
+          <p class="form-note">Didn't get WhatsApp? Call us on <a href="tel:+919051000070">+91 90510 00070</a> instead.</p>
         </div>
       </div>
     </div>
@@ -421,10 +422,15 @@ src="https://www.facebook.com/tr?id=1586002076367843&ev=PageView&noscript=1"
       + 'Phone: ' + phone + '\n'
       + 'Property type: ' + propertyType + '\n'
       + 'Requirement: ' + need;
-    window.open('https://wa.me/919051000070?text=' + encodeURIComponent(waText), '_blank', 'noopener');
+    var waUrl = 'https://wa.me/919051000070?text=' + encodeURIComponent(waText);
+    // The manual button always carries the real submitted details and works even if
+    // the automatic open below is blocked (mobile popup blockers, WhatsApp Web not
+    // logged in on desktop, etc.) — it's the reliable path, not just a fallback.
+    document.getElementById('waSendLink').href = waUrl;
     document.getElementById('formView').style.display='none';
     var sv=document.getElementById('successView'); sv.classList.add('show');
     sv.scrollIntoView({behavior:'smooth',block:'center'});
+    try { window.open(waUrl, '_blank', 'noopener'); } catch(e) {}
   });
 
   (function(){
