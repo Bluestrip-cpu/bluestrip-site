@@ -209,3 +209,14 @@ footer a{transition:color .25s ease,transform .25s ease;}
 }
 @media (prefers-reduced-motion:reduce){body::before{display:none;}.bs-halo{display:none;}}
 @media (max-width:760px){.bs-top{left:16px;bottom:20px;}.story-visual::before,.tier-visual::before{display:none;}}
+
+/* ---------- FAQ accordion (homepage SEO section) ---------- */
+.supply{background:var(--paper,#fffdf9);}
+.bs-faq{border-top:1px solid #e4ddcf;padding:0;}
+.bs-faq:last-child{border-bottom:1px solid #e4ddcf;}
+.bs-faq summary{cursor:pointer;list-style:none;padding:22px 44px 22px 0;position:relative;font-family:var(--serif,'Cormorant Garamond',serif);font-size:clamp(20px,2.2vw,25px);color:var(--navy,#13243f);line-height:1.3;transition:color .3s ease;}
+.bs-faq summary::-webkit-details-marker{display:none;}
+.bs-faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-family:var(--sans,sans-serif);font-size:26px;font-weight:300;color:#c79a4c;transition:transform .35s ease;}
+.bs-faq[open] summary::after{transform:translateY(-50%) rotate(45deg);}
+.bs-faq summary:hover{color:#a97f36;}
+.bs-faq p{padding:0 44px 24px 0;color:var(--charcoal-soft,#55564f);font-size:16px;line-height:1.75;}
